@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wif-private-key-converter"
+version = "1.0.0"
+description = "Offline toolkit for converting WIF, hex and mini private keys with BIP39 validation and batch scanning."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Wif Private Key Converter contributors" }]
+keywords = ["wif", "private-key", "bip39", "offline-recovery"]
+dependencies = []
+
+[project.scripts]
+wif-private-key = "app.main:main"
+
+[tool.setuptools]
+packages = ["app"]
