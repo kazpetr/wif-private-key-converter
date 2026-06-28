@@ -11,3 +11,9 @@ class KeyConverterTests(unittest.TestCase):
     def test_hex_round_trip_to_wif(self) -> None:
         result = self.converter.convert(self.sample_hex)
         self.assertTrue(result.valid)
+        self.assertEqual(result.source_format, KeyFormat.HEX)
+        self.assertEqual(result.network, "mainnet")
+        self.assertEqual(result.hex_key, self.sample_hex)
+        self.assertTrue(result.wif.startswith("5"))
+        self.assertTrue(result.wif_compressed.startswith("K"))
+
