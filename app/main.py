@@ -16,3 +16,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Convert WIF, hex and mini private keys offline.",
     )
     parser.add_argument("keys", nargs="*", help="key candidates to convert")
+    parser.add_argument("--batch", metavar="FILE", help="read candidates from a file")
+    parser.add_argument("--json", action="store_true", help="emit JSON lines")
+    parser.add_argument("--valid-only", action="store_true", help="hide invalid candidates")
+    parser.add_argument("--mnemonic", nargs="+", metavar="WORD", help="validate a BIP39 mnemonic shape")
+    return parser
+
