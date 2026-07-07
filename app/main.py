@@ -22,3 +22,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--mnemonic", nargs="+", metavar="WORD", help="validate a BIP39 mnemonic shape")
     return parser
 
+
+def format_result(result: ConversionResult) -> str:
+    if not result.valid:
+        return f"INVALID {result.source} ({result.error})"
+    return (
+        f"OK {result.source_format.value} {result.source}\n"
