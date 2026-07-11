@@ -14,3 +14,8 @@ __all__ = [
     "BATCH_DELIMITERS",
     "ConversionResult",
     "KeyConverter",
+    "KeyFormat",
+    "MINI_KEY_PREFIX",
+    "WIF_PREFIX_MAINNET",
+    "WIF_PREFIX_TESTNET",
+]
