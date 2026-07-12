@@ -28,3 +28,9 @@ def format_result(result: ConversionResult) -> str:
         return f"INVALID {result.source} ({result.error})"
     return (
         f"OK {result.source_format.value} {result.source}\n"
+        f"  network: {result.network}\n"
+        f"  hex: {result.hex_key}\n"
+        f"  wif: {result.wif}\n"
+        f"  wif-compressed: {result.wif_compressed}"
+    )
+
