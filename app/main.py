@@ -34,3 +34,9 @@ def format_result(result: ConversionResult) -> str:
         f"  wif-compressed: {result.wif_compressed}"
     )
 
+
+def collect_candidates(args: argparse.Namespace) -> List[str]:
+    candidates = list(args.keys)
+    if args.batch:
+        with open(args.batch, "r", encoding="utf-8") as handle:
+            candidates.extend(handle.read().splitlines())
