@@ -10,3 +10,9 @@ import hashlib
 import re
 from dataclasses import dataclass
 from enum import Enum
+from typing import Iterable, List, Optional, Tuple
+
+BATCH_DELIMITERS = re.compile(r"[\s,;]+\n?")
+HEX_PATTERN = re.compile(r"^[0-9a-fA-F]{64}$")
+MINI_PATTERN = re.compile(r"^S[1-9A-HJ-NP-Za-km-z]{21,29}$")
+WIF_PATTERN = re.compile(r"^[5KL9c][1-9A-HJ-NP-Za-km-z]{50,51}$")
