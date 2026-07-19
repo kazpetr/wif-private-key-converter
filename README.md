@@ -9,3 +9,9 @@
 Supports Windows, macOS, and Linux.
 
 ## Configuration
+
+No configuration file is required. The utility runs fully offline and accepts keys as command-line arguments or through a batch file. Optional flags control output density and filtering:
+
+- `--json` emits one JSON object per candidate.
+- `--valid-only` hides candidates that fail validation.
+- `--batch FILE` reads one candidate per line from a local text file.
