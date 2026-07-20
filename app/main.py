@@ -40,3 +40,9 @@ def collect_candidates(args: argparse.Namespace) -> List[str]:
     if args.batch:
         with open(args.batch, "r", encoding="utf-8") as handle:
             candidates.extend(handle.read().splitlines())
+    return candidates
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
