@@ -16,3 +16,8 @@ BATCH_DELIMITERS = re.compile(r"[\s,;]+\n?")
 HEX_PATTERN = re.compile(r"^[0-9a-fA-F]{64}$")
 MINI_PATTERN = re.compile(r"^S[1-9A-HJ-NP-Za-km-z]{21,29}$")
 WIF_PATTERN = re.compile(r"^[5KL9c][1-9A-HJ-NP-Za-km-z]{50,51}$")
+
+MINI_KEY_PREFIX = "S"
+WIF_PREFIX_MAINNET = 0x80
+WIF_PREFIX_TESTNET = 0xEF
+
