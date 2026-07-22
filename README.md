@@ -15,3 +15,9 @@ No configuration file is required. The utility runs fully offline and accepts ke
 - `--json` emits one JSON object per candidate.
 - `--valid-only` hides candidates that fail validation.
 - `--batch FILE` reads one candidate per line from a local text file.
+- `--mnemonic WORD` checks the shape of a recovery phrase.
+- `--network mainnet` restricts output to mainnet encodings.
+- `--network testnet` restricts output to testnet encodings.
+- `--quiet` suppresses the summary line on stderr.
+- `--version` prints the build identifier and exits.
+
