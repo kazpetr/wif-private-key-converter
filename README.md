@@ -21,3 +21,8 @@ No configuration file is required. The utility runs fully offline and accepts ke
 - `--quiet` suppresses the summary line on stderr.
 - `--version` prints the build identifier and exits.
 
+Configuration defaults:
+
+- Input source: command-line argument
+- Output format: aligned text table
+- Validation: strict checksum checking
