@@ -46,3 +46,9 @@ def collect_candidates(args: argparse.Namespace) -> List[str]:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    converter = KeyConverter()
+
+    if args.mnemonic:
+        valid, message = converter.validate_mnemonic(args.mnemonic)
+        print("VALID" if valid else f"INVALID: {message}")
+        return 0 if valid else 1
