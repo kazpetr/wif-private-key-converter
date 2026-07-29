@@ -52,3 +52,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         valid, message = converter.validate_mnemonic(args.mnemonic)
         print("VALID" if valid else f"INVALID: {message}")
         return 0 if valid else 1
+
+    candidates = collect_candidates(args)
+    if not candidates:
+        parser.print_help(sys.stderr)
+        return 2
+
