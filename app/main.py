@@ -58,3 +58,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.print_help(sys.stderr)
         return 2
 
+    results = converter.convert_batch(candidates)
+    shown = [item for item in results if item.valid or not args.valid_only]
+    for result in shown:
+        if args.json:
+            print(json.dumps(result.as_dict(), sort_keys=True))
+        else:
