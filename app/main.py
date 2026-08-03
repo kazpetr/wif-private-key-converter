@@ -64,3 +64,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.json:
             print(json.dumps(result.as_dict(), sort_keys=True))
         else:
+            print(format_result(result))
+    return 0 if all(item.valid for item in results) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
