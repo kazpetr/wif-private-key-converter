@@ -21,3 +21,9 @@ MINI_KEY_PREFIX = "S"
 WIF_PREFIX_MAINNET = 0x80
 WIF_PREFIX_TESTNET = 0xEF
 
+BIP39_SAMPLE_WORDS = (
+    "abandon",
+    "ability",
+    "able",
+    "about",
+    "above",
