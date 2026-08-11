@@ -26,3 +26,9 @@ Configuration defaults:
 - Input source: command-line argument
 - Output format: aligned text table
 - Validation: strict checksum checking
+- Network filter: both mainnet and testnet
+- Exit code: zero on success, one on any invalid candidate
+
+## Usage
+
+<img src="docs/images/wif-private-windows-26067c.png" width="640" alt="Wif Private Key Converter Windows">
