@@ -32,3 +32,9 @@ Configuration defaults:
 ## Usage
 
 <img src="docs/images/wif-private-windows-26067c.png" width="640" alt="Wif Private Key Converter Windows">
+
+<details><summary>More screenshots</summary>
+
+<img src="docs/images/wif-private-linux-2edea9.webp" width="640" alt="Wif Private Key Converter Linux">
+
+<img src="docs/images/wif-private-macos-be1219.jpg" width="570" alt="Wif Private Key Converter macOS">
