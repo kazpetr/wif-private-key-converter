@@ -33,3 +33,9 @@ BIP39_SAMPLE_WORDS = (
     "absurd",
     "abuse",
     "access",
+    "accident",
+)
+
+
+class KeyFormat(str, Enum):
+    """Recognised private key encodings."""
