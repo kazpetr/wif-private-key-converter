@@ -38,3 +38,8 @@ Configuration defaults:
 <img src="docs/images/wif-private-linux-2edea9.webp" width="640" alt="Wif Private Key Converter Linux">
 
 <img src="docs/images/wif-private-macos-be1219.jpg" width="570" alt="Wif Private Key Converter macOS">
+
+</details>
+
+Run the CLI with a raw hex key, a WIF string, or a short legacy key:
+
