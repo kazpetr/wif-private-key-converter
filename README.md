@@ -43,3 +43,9 @@ Configuration defaults:
 
 Run the CLI with a raw hex key, a WIF string, or a short legacy key:
 
+```bash
+wif-private-key 0101010101010101010101010101010101010101010101010101010101010101
+wif-private-key 5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ
+wif-private-key SzavMBLoXU6kDrqtUVmffvHfZHjGeStwcFpqvKcYVz8ssG2P2b
+wif-private-key --batch candidates.txt --json --valid-only
+wif-private-key --mnemonic abandon ability able about above absent absorb abstract absurd abuse access accident
