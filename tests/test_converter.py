@@ -17,3 +17,9 @@ class KeyConverterTests(unittest.TestCase):
         self.assertTrue(result.wif.startswith("5"))
         self.assertTrue(result.wif_compressed.startswith("K"))
 
+        back = self.converter.convert(result.wif)
+        self.assertTrue(back.valid)
+        self.assertEqual(back.source_format, KeyFormat.WIF)
+        self.assertEqual(back.hex_key, self.sample_hex)
+        self.assertFalse(back.compressed)
+
