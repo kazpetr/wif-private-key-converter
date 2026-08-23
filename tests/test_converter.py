@@ -23,3 +23,9 @@ class KeyConverterTests(unittest.TestCase):
         self.assertEqual(back.hex_key, self.sample_hex)
         self.assertFalse(back.compressed)
 
+    def test_batch_scan_reports_invalid_candidates(self) -> None:
+        results = self.converter.convert_batch([self.sample_hex, "not-a-key"])
+        self.assertEqual(len(results), 2)
+        self.assertTrue(results[0].valid)
+        self.assertFalse(results[1].valid)
+        self.assertEqual(results[1].source_format, KeyFormat.UNKNOWN)
