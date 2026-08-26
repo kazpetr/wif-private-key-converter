@@ -49,3 +49,9 @@ wif-private-key 5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ
 wif-private-key SzavMBLoXU6kDrqtUVmffvHfZHjGeStwcFpqvKcYVz8ssG2P2b
 wif-private-key --batch candidates.txt --json --valid-only
 wif-private-key --mnemonic abandon ability able about above absent absorb abstract absurd abuse access accident
+```
+
+The tool detects the input encoding, verifies WIF checksums, and produces the canonical hex, mainnet WIF, compressed WIF, and short legacy representations for each valid candidate.
+
+Supported input formats:
+
