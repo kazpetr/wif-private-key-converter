@@ -39,3 +39,9 @@ BIP39_SAMPLE_WORDS = (
 
 class KeyFormat(str, Enum):
     """Recognised private key encodings."""
+
+    WIF = "wif"
+    HEX = "hex"
+    MINI = "mini"
+    UNKNOWN = "unknown"
+
