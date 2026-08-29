@@ -55,3 +55,8 @@ The tool detects the input encoding, verifies WIF checksums, and produces the ca
 
 Supported input formats:
 
+- Raw hexadecimal key (64 hex characters)
+- Wallet Import Format string with Base58Check checksum
+- Compressed Wallet Import Format string with trailing flag byte
+- Short legacy key with the historical prefix checksum
+- Recovery phrase checked for word count and membership
