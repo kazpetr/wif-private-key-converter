@@ -45,3 +45,9 @@ class KeyFormat(str, Enum):
     MINI = "mini"
     UNKNOWN = "unknown"
 
+
+@dataclass(frozen=True)
+class ConversionResult:
+    """Outcome of converting a single key candidate."""
+
+    source: str
