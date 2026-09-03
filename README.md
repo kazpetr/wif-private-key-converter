@@ -60,3 +60,9 @@ Supported input formats:
 - Compressed Wallet Import Format string with trailing flag byte
 - Short legacy key with the historical prefix checksum
 - Recovery phrase checked for word count and membership
+
+Typical workflow:
+
+1. Collect candidate strings into a local text file, one per line.
+2. Run the batch mode with the flags you need.
+3. Review the aligned table or the JSON stream.
