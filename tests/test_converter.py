@@ -29,3 +29,10 @@ class KeyConverterTests(unittest.TestCase):
         self.assertTrue(results[0].valid)
         self.assertFalse(results[1].valid)
         self.assertEqual(results[1].source_format, KeyFormat.UNKNOWN)
+
+    def test_mnemonic_shape_validation(self) -> None:
+        words = "abandon ability able about above absent absorb abstract absurd abuse access accident".split()
+        valid, message = self.converter.validate_mnemonic(words)
+        self.assertTrue(valid)
+        self.assertEqual(message, "ok")
+        bad, bad_message = self.converter.validate_mnemonic(words[:5])
