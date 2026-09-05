@@ -51,3 +51,9 @@ class ConversionResult:
     """Outcome of converting a single key candidate."""
 
     source: str
+    source_format: KeyFormat
+    valid: bool
+    error: Optional[str] = None
+    wif: Optional[str] = None
+    wif_compressed: Optional[str] = None
+    hex_key: Optional[str] = None
