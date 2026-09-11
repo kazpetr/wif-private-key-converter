@@ -57,3 +57,8 @@ class ConversionResult:
     wif: Optional[str] = None
     wif_compressed: Optional[str] = None
     hex_key: Optional[str] = None
+    mini: Optional[str] = None
+    network: Optional[str] = None
+    compressed: Optional[bool] = None
+
+    def as_dict(self) -> dict:
