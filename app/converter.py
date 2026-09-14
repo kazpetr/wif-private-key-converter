@@ -62,3 +62,9 @@ class ConversionResult:
     compressed: Optional[bool] = None
 
     def as_dict(self) -> dict:
+        return {
+            "source": self.source,
+            "source_format": self.source_format.value,
+            "valid": self.valid,
+            "error": self.error,
+            "wif": self.wif,
