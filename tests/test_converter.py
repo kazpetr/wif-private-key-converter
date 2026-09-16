@@ -36,3 +36,9 @@ class KeyConverterTests(unittest.TestCase):
         self.assertTrue(valid)
         self.assertEqual(message, "ok")
         bad, bad_message = self.converter.validate_mnemonic(words[:5])
+        self.assertFalse(bad)
+        self.assertIn("12", bad_message)
+
+
+if __name__ == "__main__":
+    unittest.main()
