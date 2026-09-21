@@ -66,3 +66,9 @@ Typical workflow:
 1. Collect candidate strings into a local text file, one per line.
 2. Run the batch mode with the flags you need.
 3. Review the aligned table or the JSON stream.
+4. Copy the canonical hex or WIF value you require.
+5. Archive the report if you need an audit trail.
+
+## Output
+
+![Console verification output](docs/images/wif-private-view1-bf0f10.webp)
