@@ -74,3 +74,9 @@ class ConversionResult:
             "network": self.network,
             "compressed": self.compressed,
         }
+
+
+class Base58Codec:
+    """Minimal Base58 encoder and decoder for WIF payloads."""
+
+    ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
