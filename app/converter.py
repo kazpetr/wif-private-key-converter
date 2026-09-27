@@ -80,3 +80,9 @@ class Base58Codec:
     """Minimal Base58 encoder and decoder for WIF payloads."""
 
     ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+    def __init__(self) -> None:
+        self._index = {char: idx for idx, char in enumerate(self.ALPHABET)}
+
+    def encode(self, payload: bytes) -> str:
+        number = int.from_bytes(payload, "big")
