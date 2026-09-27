@@ -68,3 +68,9 @@ class ConversionResult:
             "valid": self.valid,
             "error": self.error,
             "wif": self.wif,
+            "wif_compressed": self.wif_compressed,
+            "hex": self.hex_key,
+            "mini": self.mini,
+            "network": self.network,
+            "compressed": self.compressed,
+        }
