@@ -72,3 +72,8 @@ Typical workflow:
 ## Output
 
 ![Console verification output](docs/images/wif-private-view1-bf0f10.webp)
+
+Each valid entry prints the detected format, network, hexadecimal key, WIF, and compressed WIF. Invalid entries report the reason, such as a checksum mismatch or an unsupported version byte. JSON mode produces stable, sorted keys for downstream batch processing.
+
+Output fields:
+
