@@ -86,3 +86,9 @@ class Base58Codec:
 
     def encode(self, payload: bytes) -> str:
         number = int.from_bytes(payload, "big")
+        encoded = []
+        while number > 0:
+            number, remainder = divmod(number, 58)
+            encoded.append(self.ALPHABET[remainder])
+        leading_zeros = len(payload) - len(payload.lstrip(b"\x00"))
+        return "1" * leading_zeros + "".join(reversed(encoded))
