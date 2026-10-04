@@ -77,3 +77,9 @@ Each valid entry prints the detected format, network, hexadecimal key, WIF, and 
 
 Output fields:
 
+- `input`: the original candidate string
+- `format`: detected encoding name
+- `network`: mainnet or testnet
+- `hex`: canonical 64 character hexadecimal key
+- `wif`: uncompressed Wallet Import Format string
+- `wif_compressed`: compressed Wallet Import Format string
