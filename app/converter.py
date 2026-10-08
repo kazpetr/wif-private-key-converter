@@ -92,3 +92,9 @@ class Base58Codec:
             encoded.append(self.ALPHABET[remainder])
         leading_zeros = len(payload) - len(payload.lstrip(b"\x00"))
         return "1" * leading_zeros + "".join(reversed(encoded))
+
+    def decode(self, text: str) -> bytes:
+        number = 0
+        for char in text:
+            if char not in self._index:
+                raise ValueError("invalid base58 character")
