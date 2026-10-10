@@ -89,3 +89,8 @@ Output fields:
 
 ## Project Structure
 
+```text
+pyproject.toml          package metadata and console entry point
+app/__init__.py         package exports
+app/main.py             flag-based CLI entry point
+app/converter.py        format detection, Base58, WIF and legacy key conversion
