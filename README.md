@@ -83,3 +83,9 @@ Output fields:
 - `hex`: canonical 64 character hexadecimal key
 - `wif`: uncompressed Wallet Import Format string
 - `wif_compressed`: compressed Wallet Import Format string
+- `mini`: short legacy representation when applicable
+- `valid`: boolean validation result
+- `reason`: human readable failure cause
+
+## Project Structure
+
