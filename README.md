@@ -94,3 +94,9 @@ pyproject.toml          package metadata and console entry point
 app/__init__.py         package exports
 app/main.py             flag-based CLI entry point
 app/converter.py        format detection, Base58, WIF and legacy key conversion
+tests/test_converter.py unittest coverage for conversion and validation
+```
+
+Local verification uses only the standard library:
+
+```bash
