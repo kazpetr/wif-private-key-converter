@@ -100,3 +100,9 @@ tests/test_converter.py unittest coverage for conversion and validation
 Local verification uses only the standard library:
 
 ```bash
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+## Limitations
+
