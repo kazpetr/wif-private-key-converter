@@ -106,3 +106,8 @@ python3 -m compileall -q .
 
 ## Limitations
 
+This utility performs offline format conversion and structural validation only. It does not recover lost keys, derive addresses, query balances, or contact any network service. Legacy key checksum verification follows the historical prefix rule, and recovery phrase validation checks word count and membership against a supplied or compact sample wordlist rather than shipping a full dictionary.
+
+Additional constraints:
+
+- No network access is performed at any point.
