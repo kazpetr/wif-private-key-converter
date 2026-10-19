@@ -111,3 +111,9 @@ This utility performs offline format conversion and structural validation only. 
 Additional constraints:
 
 - No network access is performed at any point.
+- No key derivation trees or address encodings are generated.
+- No encrypted keystore files are read or written.
+- Output is printed to standard output only.
+- Large batch files are processed sequentially in memory.
+- Validation never proves ownership of any funds.
+- Results should be reviewed manually before any real use.
