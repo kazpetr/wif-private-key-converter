@@ -103,3 +103,9 @@ class Base58Codec:
         body = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
         return b"\x00" * leading_zeros + body
 
+
+class KeyConverter:
+    """Convert and validate private keys without network access."""
+
+    def __init__(self, codec: Optional[Base58Codec] = None) -> None:
+        self.codec = codec or Base58Codec()
