@@ -98,3 +98,8 @@ class Base58Codec:
         for char in text:
             if char not in self._index:
                 raise ValueError("invalid base58 character")
+            number = number * 58 + self._index[char]
+        leading_zeros = len(text) - len(text.lstrip("1"))
+        body = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
+        return b"\x00" * leading_zeros + body
+
