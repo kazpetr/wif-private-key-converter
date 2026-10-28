@@ -109,3 +109,9 @@ class KeyConverter:
 
     def __init__(self, codec: Optional[Base58Codec] = None) -> None:
         self.codec = codec or Base58Codec()
+
+    @staticmethod
+    def checksum(payload: bytes) -> bytes:
+        digest = hashlib.sha256(hashlib.sha256(payload).digest()).digest()
+        return digest[:4]
+
