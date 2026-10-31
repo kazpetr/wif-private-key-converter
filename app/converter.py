@@ -115,3 +115,9 @@ class KeyConverter:
         digest = hashlib.sha256(hashlib.sha256(payload).digest()).digest()
         return digest[:4]
 
+    def detect(self, candidate: str) -> KeyFormat:
+        text = candidate.strip()
+        if HEX_PATTERN.match(text):
+            return KeyFormat.HEX
+        if WIF_PATTERN.match(text):
+            return KeyFormat.WIF
