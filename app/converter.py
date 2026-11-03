@@ -121,3 +121,9 @@ class KeyConverter:
             return KeyFormat.HEX
         if WIF_PATTERN.match(text):
             return KeyFormat.WIF
+        if MINI_PATTERN.match(text):
+            return KeyFormat.MINI
+        return KeyFormat.UNKNOWN
+
+    def convert(self, candidate: str) -> ConversionResult:
+        text = candidate.strip()
