@@ -127,3 +127,9 @@ class KeyConverter:
 
     def convert(self, candidate: str) -> ConversionResult:
         text = candidate.strip()
+        if not text:
+            return ConversionResult(text, KeyFormat.UNKNOWN, False, "empty input")
+        fmt = self.detect(text)
+        if fmt is KeyFormat.HEX:
+            return self._from_hex(text)
+        if fmt is KeyFormat.WIF:
