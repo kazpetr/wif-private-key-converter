@@ -133,3 +133,8 @@ class KeyConverter:
         if fmt is KeyFormat.HEX:
             return self._from_hex(text)
         if fmt is KeyFormat.WIF:
+            return self._from_wif(text)
+        if fmt is KeyFormat.MINI:
+            return self._from_mini(text)
+        return ConversionResult(text, fmt, False, "unrecognised key format")
+
