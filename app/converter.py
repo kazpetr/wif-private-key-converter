@@ -138,3 +138,9 @@ class KeyConverter:
             return self._from_mini(text)
         return ConversionResult(text, fmt, False, "unrecognised key format")
 
+    def convert_batch(self, lines: Iterable[str]) -> List[ConversionResult]:
+        results: List[ConversionResult] = []
+        for line in lines:
+            for part in BATCH_DELIMITERS.split(line.strip()):
+                if part:
+                    results.append(self.convert(part))
