@@ -144,3 +144,9 @@ class KeyConverter:
             for part in BATCH_DELIMITERS.split(line.strip()):
                 if part:
                     results.append(self.convert(part))
+        return results
+
+    def _from_hex(self, text: str) -> ConversionResult:
+        raw = bytes.fromhex(text)
+        if len(raw) != 32 or raw == b"\x00" * 32:
+            return ConversionResult(text, KeyFormat.HEX, False, "key must be 32 non-zero bytes")
