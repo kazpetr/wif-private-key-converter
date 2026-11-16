@@ -150,3 +150,9 @@ class KeyConverter:
         raw = bytes.fromhex(text)
         if len(raw) != 32 or raw == b"\x00" * 32:
             return ConversionResult(text, KeyFormat.HEX, False, "key must be 32 non-zero bytes")
+        wif = self._encode_wif(raw, WIF_PREFIX_MAINNET, False)
+        wif_compressed = self._encode_wif(raw, WIF_PREFIX_MAINNET, True)
+        return ConversionResult(
+            source=text,
+            source_format=KeyFormat.HEX,
+            valid=True,
