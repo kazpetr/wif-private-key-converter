@@ -162,3 +162,9 @@ class KeyConverter:
             mini=self._mini_from_bytes(raw),
             network="mainnet",
             compressed=False,
+        )
+
+    def _from_wif(self, text: str) -> ConversionResult:
+        try:
+            payload = self.codec.decode(text)
+        except ValueError as exc:
