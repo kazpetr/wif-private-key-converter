@@ -168,3 +168,9 @@ class KeyConverter:
         try:
             payload = self.codec.decode(text)
         except ValueError as exc:
+            return ConversionResult(text, KeyFormat.WIF, False, str(exc))
+        if len(payload) not in (37, 38):
+            return ConversionResult(text, KeyFormat.WIF, False, "unexpected WIF payload length")
+        body, checksum = payload[:-4], payload[-4:]
+        if self.checksum(body) != checksum:
+            return ConversionResult(text, KeyFormat.WIF, False, "checksum mismatch")
