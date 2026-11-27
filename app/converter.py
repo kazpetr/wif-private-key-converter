@@ -174,3 +174,8 @@ class KeyConverter:
         body, checksum = payload[:-4], payload[-4:]
         if self.checksum(body) != checksum:
             return ConversionResult(text, KeyFormat.WIF, False, "checksum mismatch")
+        prefix = body[0]
+        if prefix == WIF_PREFIX_MAINNET:
+            network = "mainnet"
+        elif prefix == WIF_PREFIX_TESTNET:
+            network = "testnet"
