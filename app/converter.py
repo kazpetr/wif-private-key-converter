@@ -179,3 +179,9 @@ class KeyConverter:
             network = "mainnet"
         elif prefix == WIF_PREFIX_TESTNET:
             network = "testnet"
+        else:
+            return ConversionResult(text, KeyFormat.WIF, False, "unsupported version byte")
+        compressed = len(body) == 34 and body[-1] == 0x01
+        raw = body[1:33]
+        if len(raw) != 32 or raw == b"\x00" * 32:
+            return ConversionResult(text, KeyFormat.WIF, False, "key must be 32 non-zero bytes")
