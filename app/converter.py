@@ -185,3 +185,9 @@ class KeyConverter:
         raw = body[1:33]
         if len(raw) != 32 or raw == b"\x00" * 32:
             return ConversionResult(text, KeyFormat.WIF, False, "key must be 32 non-zero bytes")
+        return ConversionResult(
+            source=text,
+            source_format=KeyFormat.WIF,
+            valid=True,
+            wif=self._encode_wif(raw, prefix, False),
+            wif_compressed=self._encode_wif(raw, prefix, True),
