@@ -191,3 +191,9 @@ class KeyConverter:
             valid=True,
             wif=self._encode_wif(raw, prefix, False),
             wif_compressed=self._encode_wif(raw, prefix, True),
+            hex_key=raw.hex(),
+            mini=self._mini_from_bytes(raw),
+            network=network,
+            compressed=compressed,
+        )
+
