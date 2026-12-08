@@ -197,3 +197,9 @@ class KeyConverter:
             compressed=compressed,
         )
 
+    def _from_mini(self, text: str) -> ConversionResult:
+        if not text.startswith(MINI_KEY_PREFIX):
+            return ConversionResult(text, KeyFormat.MINI, False, "mini keys start with S")
+        probe = text + "?"
+        digest = hashlib.sha256(probe.encode("ascii")).digest()
+        if digest[0] != 0x00:
