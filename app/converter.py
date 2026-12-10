@@ -203,3 +203,9 @@ class KeyConverter:
         probe = text + "?"
         digest = hashlib.sha256(probe.encode("ascii")).digest()
         if digest[0] != 0x00:
+            return ConversionResult(text, KeyFormat.MINI, False, "mini key checksum failed")
+        raw = hashlib.sha256(text.encode("ascii")).digest()
+        if raw == b"\x00" * 32:
+            return ConversionResult(text, KeyFormat.MINI, False, "key must be 32 non-zero bytes")
+        return ConversionResult(
+            source=text,
