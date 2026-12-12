@@ -215,3 +215,8 @@ class KeyConverter:
             wif_compressed=self._encode_wif(raw, WIF_PREFIX_MAINNET, True),
             hex_key=raw.hex(),
             mini=text,
+            network="mainnet",
+            compressed=False,
+        )
+
+    def _encode_wif(self, raw: bytes, prefix: int, compressed: bool) -> str:
