@@ -209,3 +209,9 @@ class KeyConverter:
             return ConversionResult(text, KeyFormat.MINI, False, "key must be 32 non-zero bytes")
         return ConversionResult(
             source=text,
+            source_format=KeyFormat.MINI,
+            valid=True,
+            wif=self._encode_wif(raw, WIF_PREFIX_MAINNET, False),
+            wif_compressed=self._encode_wif(raw, WIF_PREFIX_MAINNET, True),
+            hex_key=raw.hex(),
+            mini=text,
