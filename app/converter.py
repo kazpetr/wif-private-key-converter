@@ -220,3 +220,9 @@ class KeyConverter:
         )
 
     def _encode_wif(self, raw: bytes, prefix: int, compressed: bool) -> str:
+        body = bytes([prefix]) + raw + (b"\x01" if compressed else b"")
+        return self.codec.encode(body + self.checksum(body))
+
+    @staticmethod
+    def _mini_from_bytes(raw: bytes) -> str:
+        return "S" + raw.hex()[:29].upper()
