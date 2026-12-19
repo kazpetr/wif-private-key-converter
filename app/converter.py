@@ -226,3 +226,9 @@ class KeyConverter:
     @staticmethod
     def _mini_from_bytes(raw: bytes) -> str:
         return "S" + raw.hex()[:29].upper()
+
+    @staticmethod
+    def validate_mnemonic(words: Iterable[str], wordlist: Optional[Iterable[str]] = None) -> Tuple[bool, str]:
+        """Validate BIP39 shape using a supplied or compact sample wordlist."""
+        items = [word.strip().lower() for word in words if word.strip()]
+        if len(items) not in (12, 15, 18, 21, 24):
