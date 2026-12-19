@@ -232,3 +232,9 @@ class KeyConverter:
         """Validate BIP39 shape using a supplied or compact sample wordlist."""
         items = [word.strip().lower() for word in words if word.strip()]
         if len(items) not in (12, 15, 18, 21, 24):
+            return False, "mnemonic must contain 12, 15, 18, 21 or 24 words"
+        allowed = set(wordlist) if wordlist is not None else set(BIP39_SAMPLE_WORDS)
+        unknown = [word for word in items if word not in allowed]
+        if unknown:
+            return False, "unknown word: " + unknown[0]
+        return True, "ok"
